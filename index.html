@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ateneu · Gestão Escolar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pine-950:#0a241a; --pine-900:#0e2f22; --pine-800:#123a2a; --pine-700:#175038;
+  --pine-600:#1e6b4a; --pine-500:#2a8a60;
+  --paper:#f3f5ef; --card:#ffffff; --line:#dfe6dc; --line-2:#cdd8ca;
+  --ink:#182420; --mut:#5c6b62; --faint:#8b988f;
+  --gold:#d99a1b; --gold-2:#a9740c; --gold-soft:#fdf3dc;
+  --sky:#2f6f8f; --sky-soft:#e3f0f6;
+  --red:#c2452d; --red-soft:#fbeae5;
+  --ok:#1e6b4a; --ok-soft:#e2f0e7;
+  --shadow:0 1px 2px rgba(16,40,28,.06),0 10px 26px -14px rgba(16,40,28,.22);
+  --shadow-lg:0 4px 10px rgba(16,40,28,.08),0 22px 44px -18px rgba(16,40,28,.32);
+  --r:14px;
+  --font-d:'Fraunces',Georgia,serif;
+  --font-b:'Sora',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b); font-size:14.5px; color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(23,80,56,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,80,56,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(217,154,27,.35)}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#c3cfc0;border-radius:99px;border:2px solid var(--paper)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ============ LAYOUT ============ */
+.app{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+.main{min-width:0;display:flex;flex-direction:column}
+.content{width:100%;max-width:1240px;margin:0 auto;padding:26px 28px 70px}
+
+/* ============ SIDEBAR ============ */
+.sidebar{
+  position:sticky;top:0;height:100vh;z-index:60;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,#0e2f22 0%,#123a2a 60%,#0e2f22 100%);
+  color:#cfe0d3;padding:22px 16px 18px;overflow-y:auto;
+}
+.sidebar::before{content:'';position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;width:262px}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 20px;border-bottom:1px solid rgba(255,255,255,.09)}
+.brand strong{font-family:var(--font-d);font-size:19px;color:#fff;font-weight:900;letter-spacing:.2px;display:block;line-height:1.1}
+.brand small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.crest{flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.nav{padding:16px 0 8px;flex:1}
+.nav-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#7fa08d;font-weight:700;padding:0 14px 10px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;margin:2px 0;border-radius:10px;
+  font-weight:600;font-size:13.5px;cursor:pointer;transition:background .18s,color .18s;user-select:none}
+.nav-item svg{width:19px;height:19px;opacity:.85;flex:none}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.11);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.nav-item .count{margin-left:auto;background:rgba(255,255,255,.13);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.nav-item.active .count{background:var(--gold);color:#241a02}
+.side-foot{border-top:1px solid rgba(255,255,255,.09);padding-top:14px;position:relative}
+.storage .s-top{display:flex;justify-content:space-between;font-size:11px;color:#9fbcaa;margin-bottom:6px;font-weight:600}
+.storage .bar{background:rgba(255,255,255,.12)}
+.storage .bar i{background:var(--gold)}
+.side-actions{display:flex;gap:8px;margin-top:12px}
+.side-actions button{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#dcebe1;
+  font-size:11.5px;font-weight:700;padding:8px 6px;border-radius:9px;cursor:pointer;transition:.18s}
+.side-actions button:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.side-actions svg{width:13px;height:13px}
+.fine{font-size:10px;color:#6e8f7d;margin-top:12px;text-align:center;letter-spacing:.04em}
+
+/* ============ TOPBAR ============ */
+.topbar{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;gap:14px;
+  padding:0 26px;background:rgba(243,245,239,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.menu-btn{display:none}
+.crumb{font-size:13px;color:var(--faint);font-weight:500}
+.crumb b{color:var(--ink);font-weight:700}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  padding:7px 13px;border-radius:99px;font-size:12px;font-weight:600;color:var(--mut)}
+.chip svg{width:14px;height:14px;color:var(--pine-600)}
+.chip-ano{background:var(--gold-soft);border-color:#f0dcae;color:var(--gold-2)}
+.admin{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:1px solid var(--line)}
+.av-w{position:relative;width:38px;height:38px;border-radius:50%;background:var(--pine-700);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 0 0 2px var(--gold)}
+.dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#3fae7a;border:2px solid var(--paper);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(63,174,122,.5)}55%{box-shadow:0 0 0 6px rgba(63,174,122,0)}}
+.admin b{font-size:12.5px;display:block;line-height:1.2}
+.admin small{font-size:10.5px;color:var(--faint)}
+
+/* ============ COMPONENTES ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card.pad{padding:20px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.kicker::before{content:'';width:18px;height:2px;background:var(--gold);border-radius:2px}
+.big-num{font-family:var(--font-d);font-weight:900;font-size:clamp(34px,3.4vw,46px);letter-spacing:-1.5px;color:var(--pine-900);line-height:1.05;margin-top:8px}
+.dim{color:var(--faint)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:600 13.5px var(--font-b);
+  padding:10px 17px;border-radius:10px;transition:transform .16s,box-shadow .16s,background .16s,border-color .16s;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-gold{background:var(--gold);color:#241a02;box-shadow:0 8px 18px -8px rgba(185,127,14,.65)}
+.btn-gold:hover{background:#e5a72b}
+.btn-primary{background:var(--pine-700);color:#fff;box-shadow:0 8px 18px -8px rgba(23,80,56,.6)}
+.btn-primary:hover{background:var(--pine-600)}
+.btn-ghost{background:#fff;border:1px solid var(--line-2);color:var(--pine-800)}
+.btn-ghost:hover{border-color:var(--pine-600);background:#fbfdf9}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#a93a24}
+.btn-icon{width:34px;height:34px;display:inline-grid;place-items:center;padding:0;background:transparent;
+  border:1px solid transparent;border-radius:9px;color:var(--mut);cursor:pointer;transition:.16s}
+.btn-icon svg{width:16px;height:16px}
+.btn-icon:hover{background:#eef3ec;color:var(--pine-700)}
+.btn-icon.danger:hover{background:var(--red-soft);color:var(--red)}
+.link{background:none;border:none;color:var(--pine-600);font:600 12.5px var(--font-b);cursor:pointer;padding:0;transition:.15s}
+.link:hover{color:var(--gold-2);text-decoration:underline}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.02em;border:none}
+.b-pub{background:var(--ok-soft);color:var(--ok)}
+.b-priv{background:var(--gold-soft);color:var(--gold-2)}
+.b-mun{background:var(--sky-soft);color:var(--sky)}
+.badge.st{cursor:pointer;transition:transform .15s,filter .15s}
+.badge.st:hover{transform:scale(1.06)}
+.b-ativo{background:var(--ok-soft);color:var(--ok)}
+.b-inativo{background:#eeece7;color:#8a8579}
+.av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none;letter-spacing:.03em}
+.bar{height:7px;background:#e7ece4;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--pine-600);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.dchip{display:inline-flex;align-items:center;gap:6px;background:#f2f6f0;border:1px solid var(--line);padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.dchip b{color:var(--gold-2)}
+.tchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut)}
+.tchip i{width:8px;height:8px;border-radius:50%;flex:none}
+
+/* ============ PÁGINAS ============ */
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:8px}
+.page-title{font-family:var(--font-d);font-weight:900;font-size:clamp(27px,3.4vw,36px);letter-spacing:-.6px;color:var(--pine-950)}
+.page-sub{color:var(--mut);margin-top:7px;max-width:62ch;line-height:1.6}
+.page-sub b{color:var(--pine-800)}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+
+/* dashboard */
+.dash-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.dash-grid .card{transition:transform .2s,box-shadow .2s}
+.dash-grid .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.pan-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pan-side{display:flex;gap:0;border-left:1px dashed var(--line-2);padding-left:22px;align-items:center}
+.mini{padding:0 18px;text-align:center}
+.mini:first-child{padding-left:0}
+.mini span{font-family:var(--font-d);font-weight:900;font-size:26px;color:var(--pine-800);display:block}
+.mini small{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700}
+.occ-row{display:flex;align-items:baseline;gap:4px}
+.suffix{font-family:var(--font-d);font-weight:700;font-size:20px;color:var(--gold-2)}
+.spark{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.spark-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.spark-col .sp{width:100%;max-width:40px;height:48px;display:flex;align-items:flex-end}
+.spark-col .sp i{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--pine-500),var(--pine-700));height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.spark-col:last-child .sp i{background:linear-gradient(180deg,#eab649,var(--gold-2))}
+.spark-col small{font-size:10px;color:var(--faint);font-weight:700;text-transform:uppercase}
+.spark-cap{font-size:11px;color:var(--faint);margin-top:12px;font-weight:600}
+.crow{display:grid;grid-template-columns:140px 1fr 70px;gap:12px;align-items:center;padding:9px 0}
+.crow .cname{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrack{position:relative;height:13px;background:repeating-linear-gradient(45deg,rgba(23,80,56,.08) 0 6px,rgba(23,80,56,.03) 6px 12px);border-radius:99px;overflow:hidden}
+.cbar{position:absolute;left:0;top:0;bottom:0;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.cval{font-size:11.5px;color:var(--mut);text-align:right;font-weight:700}
+.stack{display:flex;height:15px;border-radius:99px;overflow:hidden;background:#e9eee6;margin-top:16px}
+.stack i{height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.legend i{width:9px;height:9px;border-radius:3px;flex:none}
+.feed-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.feed-item:last-child{border-bottom:none}
+.f-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
+.f-ico svg{width:17px;height:17px}
+.feed-item b{font-size:13px;display:block;line-height:1.3}
+.feed-item small{color:var(--faint);font-size:11px}
+.f-side{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.f-date{font-size:11px;color:var(--faint);font-weight:600}
+.pill{display:inline-flex;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.mut{background:#eeece7;color:#8a8579}
+.pill.warn{background:var(--red-soft);color:var(--red)}
+
+/* toolbar / filtros */
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.search{position:relative;flex:1;min-width:220px;max-width:400px}
+.search svg{position:absolute;left:12px;top:50%;translate:0 -50%;width:16px;height:16px;color:var(--faint);pointer-events:none}
+.search input{padding-left:38px}
+.toolbar select{width:auto;min-width:160px}
+.spacer{flex:1}
+.res-count{font-size:12px;color:var(--faint);font-weight:600}
+input,select,textarea{font:500 13.5px var(--font-b);padding:10px 12px;border:1.5px solid var(--line-2);border-radius:10px;
+  background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;width:100%}
+input::placeholder{color:var(--faint)}
+input:focus,select:focus{outline:none;border-color:var(--pine-600);box-shadow:0 0 0 3px rgba(30,107,74,.14)}
+select{appearance:none;cursor:pointer;padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23175038' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+
+/* tabelas */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--pine-700);text-align:left;
+  padding:12px 16px;background:#f6f8f3;border-bottom:1px solid var(--line);white-space:nowrap}
+th.sortable{cursor:pointer;user-select:none;transition:color .15s}
+th.sortable::after{content:'↕';margin-left:6px;opacity:.35;font-size:10px}
+th.sortable:hover{color:var(--gold-2)}
+th.sortable.asc::after{content:'↑';opacity:1;color:var(--gold-2)}
+th.sortable.desc::after{content:'↓';opacity:1;color:var(--gold-2)}
+tbody td{padding:12px 16px;border-bottom:1px solid #eef1ea;vertical-align:middle}
+tbody tr{transition:background .15s;animation:rise .4s both}
+tbody tr:hover{background:#f8faf4}
+tbody tr:last-child td{border-bottom:none}
+.p-cell{display:flex;gap:11px;align-items:center}
+.p-cell b{font-size:13.5px;display:block;line-height:1.3}
+.p-cell small,.cell small{color:var(--faint);font-size:11.5px}
+.td-actions{white-space:nowrap;text-align:right}
+.td-actions .btn-icon{width:32px;height:32px}
+
+/* cards de escola */
+.esc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.esc-card{overflow:hidden;transition:transform .22s,box-shadow .22s;animation:rise .45s both}
+.esc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.esc-card .band{height:5px;background:var(--cor)}
+.esc-head{display:flex;gap:13px;padding:18px 18px 14px;align-items:center}
+.esc-av{width:48px;height:48px;border-radius:13px;background:var(--cor);color:#fff;display:grid;place-items:center;
+  font-family:var(--font-d);font-weight:900;font-size:19px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.esc-head h3{font-family:var(--font-d);font-size:17.5px;font-weight:700;line-height:1.2;margin-bottom:5px}
+.esc-meta{padding:0 18px 4px;display:grid;gap:8px;color:var(--mut);font-size:12.5px}
+.esc-meta span{display:flex;gap:9px;align-items:center;line-height:1.4}
+.esc-meta svg{width:14px;height:14px;flex:none;color:var(--faint)}
+.esc-stats{margin:14px 18px 12px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:24px}
+.esc-stats b{font-family:var(--font-d);font-size:21px;font-weight:900;color:var(--pine-800);display:block;line-height:1}
+.esc-stats small{color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.esc-occ{padding:0 18px 16px}
+.esc-occ .lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);font-weight:700;margin-bottom:5px}
+.esc-foot{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;background:#fafbf8;border-top:1px solid var(--line)}
+
+/* vazio */
+.empty{padding:54px 24px;text-align:center;border:2px dashed var(--line-2);border-radius:var(--r);color:var(--mut);background:rgba(255,255,255,.6)}
+.e-ico{width:54px;height:54px;border-radius:50%;background:var(--ok-soft);color:var(--pine-700);display:grid;place-items:center;margin:0 auto 14px}
+.e-ico svg{width:24px;height:24px}
+.empty h3{font-family:var(--font-d);font-size:19px;color:var(--pine-900);margin-bottom:6px}
+.empty p{font-size:13px;max-width:42ch;margin:0 auto;line-height:1.6}
+
+/* ============ MODAL ============ */
+.modal-ov{position:fixed;inset:0;background:rgba(10,36,26,.55);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:opacity .22s}
+.modal-ov.open{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:580px;max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:16px;
+  box-shadow:0 30px 70px -20px rgba(10,36,26,.5);transform:translateY(20px) scale(.97);transition:transform .28s cubic-bezier(.2,.9,.3,1.15)}
+.modal.wide{max-width:660px}
+.modal-ov.open .modal{transform:none}
+.modal-h{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-h h3{font-family:var(--font-d);font-size:21px;font-weight:900;color:var(--pine-950);letter-spacing:-.3px}
+.modal-h small{display:block;color:var(--faint);font-size:12px;margin-top:3px}
+.modal-b{padding:22px 24px;overflow-y:auto}
+.modal-f{padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fafbf8;border-radius:0 0 16px 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pine-800)}
+.field>span em{color:var(--red);font-style:normal}
+.field .err{display:none;color:var(--red);font-size:11px;font-weight:600}
+.field.invalid .err{display:block}
+.field.invalid input,.field.invalid select{border-color:var(--red);box-shadow:0 0 0 3px rgba(194,69,45,.12)}
+.span2{grid-column:1/-1}
+input[type=color]{padding:4px;height:46px;cursor:pointer}
+.swatches{display:flex;gap:8px;margin-top:9px}
+.swatches button{width:26px;height:26px;border-radius:8px;border:2px solid rgba(0,0,0,.08);cursor:pointer;transition:.15s}
+.swatches button:hover{transform:scale(1.18);border-color:rgba(0,0,0,.25)}
+.form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:6px;padding-top:16px;border-top:1px dashed var(--line)}
+.confirm{display:flex;gap:15px;align-items:flex-start}
+.c-ico{width:46px;height:46px;flex:none;border-radius:13px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.c-ico svg{width:21px;height:21px}
+.confirm p{color:var(--mut);line-height:1.65;font-size:13.5px}
+.confirm b{color:var(--ink)}
+
+/* ============ TOAST ============ */
+#toastRoot{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:200}
+.toast{display:flex;gap:11px;align-items:center;background:#10231b;color:#eef5ef;padding:13px 18px 13px 14px;
+  border-radius:12px;border-left:4px solid var(--gold);box-shadow:var(--shadow-lg);max-width:360px;
+  font-size:13px;font-weight:500;transform:translateX(120%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
+.toast.show{transform:none}
+.toast.hide{opacity:0;transform:translateX(40%)}
+.toast svg{width:17px;height:17px;flex:none}
+.toast.ok{border-color:#3fae7a}.toast.ok svg{color:#3fae7a}
+.toast.err{border-color:#e26a4f}.toast.err svg{color:#e26a4f}
+.toast.info{border-color:var(--gold)}.toast.info svg{color:var(--gold)}
+
+/* ============ ANIMAÇÕES ============ */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.overlay{position:fixed;inset:0;background:rgba(10,36,26,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:auto}
+
+/* ============ RESPONSIVO ============ */
+@media(max-width:1120px){
+  .s8,.s7{grid-column:span 12}.s4,.s5{grid-column:span 6}
+  .crow{grid-template-columns:110px 1fr 62px}
+}
+@media(max-width:960px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:272px;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:none}
+  .sidebar::before{width:272px}
+  .menu-btn{display:inline-grid}
+  .crumb .crumb-root{display:none}
+}
+@media(max-width:820px){.quick{width:100%}.quick .btn{flex:1;justify-content:center}}
+@media(max-width:760px){
+  .dash-grid>*{grid-column:span 12 !important}
+  .content{padding:20px 16px 60px}
+  .topbar{padding:0 16px;height:60px}
+  .chip-date,.admin>div{display:none}
+  .form-grid{grid-template-columns:1fr}.span2{grid-column:auto}
+  .pan-side{border-left:none;padding-left:0;gap:8px;width:100%;justify-content:space-between}
+  .mini{padding:0;text-align:left}
+  /* tabela → cartões */
+  .rtable thead{display:none}
+  .rtable tbody tr{display:block;border:1px solid var(--line);border-radius:13px;margin:12px;background:#fff;box-shadow:var(--shadow);padding:6px 0}
+  .rtable tbody tr:hover{background:#fff;transform:translateY(-1px)}
+  .rtable td{display:block;padding:8px 16px;border-bottom:none !important}
+  .rtable td::before{content:attr(data-label);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:700;margin-bottom:5px}
+  .rtable td.td-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px dashed var(--line) !important}
+  .rtable td.td-actions::before{margin-right:auto;margin-bottom:0}
+  .toolbar select{flex:1;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ======= SIDEBAR ======= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="crest" width="38" height="38" viewBox="0 0 48 48" fill="none">
+        <path d="M24 3 42 9v14c0 11-7.6 17.6-18 22C13.6 40.6 6 34 6 23V9l18-6z" fill="#d99a1b"/>
+        <path d="M24 3 42 9v14c0 11-7.6 17.6-18 22V3z" fill="#a9740c"/>
+        <path d="M14 18c3.5-1.9 6.9-1.9 10 .8 3.1-2.7 6.5-2.7 10-.8v12c-3.5-1.9-6.9-1.9-10 .8-3.1-2.7-6.5-2.7-10-.8V18z" fill="#0e2f22"/>
+        <path d="M24 18.8v12" stroke="#d99a1b" stroke-width="1.6"/>
+      </svg>
+      <div><strong>Rede Ateneu</strong><small>Gestão Escolar</small></div>
+    </div>
+    <nav class="nav">
+      <p class="nav-label">Navegação</p>
+      <a class="nav-item active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Painel</a>
+      <a class="nav-item" data-view="escolas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9.5L12 4l7 5.5V21"/><path d="M9.5 21v-5.5h5V21"/><path d="M12 4v3.5"/></svg>Escolas<span class="count" id="cnt-esc">0</span></a>
+      <a class="nav-item" data-view="professores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7.5 10.5l2.5 2.5 4-4.5"/></svg>Professores<span class="count" id="cnt-prof">0</span></a>
+      <a class="nav-item" data-view="alunos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"/><path d="M22 9v5"/></svg>Alunos<span class="count" id="cnt-alu">0</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="storage">
+        <div class="s-top"><span>Armazenamento local</span><b id="st-kb">0 KB</b></div>
+        <div class="bar"><i id="st-bar" style="width:4%"></i></div>
+      </div>
+      <div class="side-actions">
+        <button id="btn-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Exportar</button>
+        <button id="btn-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M3.5 13a8.5 8.5 0 1 0 2.4-6.5L3 10"/></svg>Restaurar</button>
+      </div>
+      <p class="fine">Dados no navegador · localStorage · v1.0</p>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ======= MAIN ======= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon menu-btn" id="menu-btn" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="crumb"><span class="crumb-root">Rede Ateneu &nbsp;›&nbsp; </span><b id="crumb-page">Painel</b></div>
+      <div class="top-right">
+        <span class="chip chip-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg><span id="top-date"></span></span>
+        <span class="chip chip-ano">Ano letivo <span id="top-year"></span></span>
+        <div class="admin">
+          <span class="av-w">DR<i class="dot"></i></span>
+          <div><b>Direção</b><small>Administrador</small></div>
+        </div>
+      </div>
+    </header>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+/* ================================================================
+   UTILITÁRIOS
+================================================================ */
+const $  = s => document.querySelector(s);
+const qsa = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + Math.random().toString(16).slice(2));
+const fmtData = iso => { if(!iso) return '—'; const d = new Date(iso); return d.toLocaleDateString('pt-BR'); };
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const AV_COLORS = ['#1e6b4a','#2f6f8f','#b97f0e','#8a4f2d','#5b4b8a','#a5405a','#3d6b2f','#16697a'];
+const avColor = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AV_COLORS[h % AV_COLORS.length]; };
+const ini = n => { const p = String(n).trim().split(/\s+/); return ((p[0]?.[0]||'') + (p[1]?.[0]||'')).toUpperCase(); };
+function idade(nasc){ if(!nasc) return null; const n = new Date(nasc + 'T00:00:00'), h = new Date();
+  let a = h.getFullYear() - n.getFullYear(); const m = h.getMonth() - n.getMonth();
+  if (m < 0 || (m === 0 && h.getDate() < n.getDate())) a--; return a; }
+
+const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I = {
+  x: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>'),
+  pen: svg('<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>'),
+  trash: svg('<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>'),
+  school: svg('<path d="M3 21h18"/><path d="M5 21V9.5L12 4l7 5.5V21"/><path d="M9.5 21v-5.5h5V21"/><path d="M12 4v3.5"/>'),
+  board: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7.5 10.5l2.5 2.5 4-4.5"/>'),
+  cap: svg('<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"/><path d="M22 9v5"/>'),
+  pin: svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+  phone: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+  mail: svg('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'),
+  alert: svg('<path d="M12 3 1.8 20.2h20.4L12 3z"/><path d="M12 10v4.5M12 17.8v.2"/>'),
+  users: svg('<path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  book: svg('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+  check: svg('<path d="M20 6 9 17l-5-5"/>'),
+  info: svg('<circle cx="12" cy="12" r="9.5"/><path d="M12 8v.5M12 11.5V16"/>')
+};
+
+/* ================================================================
+   DADOS (localStorage)
+================================================================ */
+const KEYS = { escolas:'ateneu_escolas', professores:'ateneu_professores', alunos:'ateneu_alunos', seed:'ateneu_seed_v1' };
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+let escolas = load(KEYS.escolas), professores = load(KEYS.professores), alunos = load(KEYS.alunos);
+
+function seed(){
+  const dA = n => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(8 + (n % 9), (n * 13) % 60, 0, 0); return d.toISOString(); };
+  escolas = [
+    { id:'e1', nome:'EE Monteiro Lobato', tipo:'Pública', endereco:'Rua das Acácias, 120 – Centro', cidade:'São Paulo/SP', telefone:'(11) 3245-1020', email:'secretaria@monteirolobato.edu.br', capacidade:900, cor:'#1e6b4a', criadoEm:dA(420) },
+    { id:'e2', nome:'Colégio Horizonte Azul', tipo:'Privada', endereco:'Av. dos Ipês, 950 – Jardim Aurora', cidade:'Campinas/SP', telefone:'(19) 3788-4410', email:'atendimento@horizonteazul.com.br', capacidade:600, cor:'#2f6f8f', criadoEm:dA(380) },
+    { id:'e3', nome:'Instituto Rui Barbosa', tipo:'Municipal', endereco:'Praça da Matriz, 45 – Vila Nova', cidade:'Guarulhos/SP', telefone:'(11) 2468-7702', email:'contato@ruibarbosa.edu.br', capacidade:480, cor:'#b97f0e', criadoEm:dA(300) }
+  ];
+  professores = [
+    { id:'p1', nome:'Ana Beatriz Souza', email:'ana.souza@monteirolobato.edu.br', telefone:'(11) 98811-2233', disciplina:'Matemática', escolaId:'e1', carga:'30', status:'Ativo', criadoEm:dA(210) },
+    { id:'p2', nome:'Carlos Menezes', email:'carlos.menezes@monteirolobato.edu.br', telefone:'(11) 97722-4411', disciplina:'Língua Portuguesa', escolaId:'e1', carga:'28', status:'Ativo', criadoEm:dA(195) },
+    { id:'p3', nome:'Fernanda Lima', email:'fernanda.lima@horizonteazul.com.br', telefone:'(19) 99633-8090', disciplina:'Ciências', escolaId:'e2', carga:'32', status:'Ativo', criadoEm:dA(150) },
+    { id:'p4', nome:'Ricardo Alves', email:'ricardo.alves@horizonteazul.com.br', telefone:'(19) 98123-5566', disciplina:'História', escolaId:'e2', carga:'24', status:'Ativo', criadoEm:dA(120) },
+    { id:'p5', nome:'Juliana Prado', email:'juliana.prado@ruibarbosa.edu.br', telefone:'(11) 96450-7788', disciplina:'Educação Física', escolaId:'e3', carga:'30', status:'Ativo', criadoEm:dA(90) },
+    { id:'p6', nome:'Marcos Vinícius Rocha', email:'marcos.rocha@monteirolobato.edu.br', telefone:'(11) 95511-9090', disciplina:'Geografia', escolaId:'e1', carga:'26', status:'Ativo', criadoEm:dA(60) },
+    { id:'p7', nome:'Patrícia Nunes', email:'patricia.nunes@ruibarbosa.edu.br', telefone:'(11) 94321-0011', disciplina:'Inglês', escolaId:'e3', carga:'20', status:'Inativo', criadoEm:dA(45) }
+  ];
+  const A = [
+    ['Larissa Fernandes','e1','6º Ano A','Manhã','2013-04-12','Carla Fernandes','(11) 98800-1001'],
+    ['João Pedro Martins','e1','7º Ano B','Manhã','2012-09-03','Renata Martins','(11) 98800-1002'],
+    ['Sofia Albuquerque','e1','8º Ano A','Tarde','2011-12-22','Paulo Albuquerque','(11) 98800-1003'],
+    ['Gabriel Nogueira','e1','9º Ano C','Tarde','2010-06-15','Vanessa Nogueira','(11) 98800-1004'],
+    ['Isabela Castro','e1','1º EM A','Integral','2009-02-28','Marcos Castro','(11) 98800-1005'],
+    ['Rafael Siqueira','e2','6º Ano B','Manhã','2013-08-19','Débora Siqueira','(19) 99700-2001'],
+    ['Manuela Duarte','e2','7º Ano A','Integral','2012-03-30','Henrique Duarte','(19) 99700-2002'],
+    ['Thiago Barros','e2','2º EM B','Noite','2008-11-07','Cláudia Barros','(19) 99700-2003'],
+    ['Alice Vasconcelos','e2','3º EM A','Manhã','2008-01-25','Fábio Vasconcelos','(19) 99700-2004'],
+    ['Davi Monteiro','e3','6º Ano C','Tarde','2013-10-11','Sandra Monteiro','(11) 97600-3001'],
+    ['Helena Prado','e3','8º Ano B','Manhã','2011-05-04','Anderson Prado','(11) 97600-3002'],
+    ['Otávio Ramos','e3','9º Ano A','Tarde','2010-07-16','Bianca Ramos','(11) 97600-3003']
+  ];
+  const ano = new Date().getFullYear();
+  alunos = A.map((a,i)=>({ id:'a'+(i+1), nome:a[0], matricula:`${ano}-${String(i+1).padStart(4,'0')}`, escolaId:a[1], turma:a[2], turno:a[3], nascimento:a[4], responsavel:a[5], telefone:a[6], status: i===8 ? 'Inativo' : 'Ativo', criadoEm:dA(160 - i*13) }));
+}
+if (!localStorage.getItem(KEYS.seed)) { seed(); persist(); localStorage.setItem(KEYS.seed,'1'); }
+
+function persist(){
+  localStorage.setItem(KEYS.escolas, JSON.stringify(escolas));
+  localStorage.setItem(KEYS.professores, JSON.stringify(professores));
+  localStorage.setItem(KEYS.alunos, JSON.stringify(alunos));
+  updateSideMeta();
+}
+function updateSideMeta(){
+  $('#cnt-esc').textContent = escolas.length;
+  $('#cnt-prof').textContent = professores.length;
+  $('#cnt-alu').textContent = alunos.length;
+  const bytes = Object.values(KEYS).reduce((s,k)=> s + (localStorage.getItem(k)||'').length, 0);
+  const kb = bytes / 1024;
+  $('#st-kb').textContent = kb.toFixed(1) + ' KB';
+  $('#st-bar').style.width = Math.max(4, Math.min(100, kb / 512 * 100)) + '%';
+}
+const nomeEscola = id => (escolas.find(e=>e.id===id) || {}).nome || 'Sem vínculo';
+function proxMatricula(){
+  const ano = new Date().getFullYear();
+  const nums = alunos.map(a => { const m = String(a.matricula||'').match(/(\d+)\s*$/); return m ? +m[1] : 0; });
+  return `${ano}-${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(4,'0')}`;
+}
+
+/* ================================================================
+   ESTADO + ROTEADOR
+================================================================ */
+const state = {
+  view:'dashboard',
+  q:{ esc:'', prof:'', alu:'' },
+  fe:{ esc:'', prof:'todas', alu:'todas' },
+  turno:'todos', turma:'todas',
+  sort:{ prof:{key:'nome',dir:1}, alu:{key:'nome',dir:1} }
+};
+const content = $('#content');
+const VIEWS = { dashboard:{t:'Painel',r:renderDashboard}, escolas:{t:'Escolas',r:renderEscolas}, professores:{t:'Professores',r:renderProfessores}, alunos:{t:'Alunos',r:renderAlunos} };
+function setView(v){
+  state.view = v;
+  qsa('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === v));
+  $('#crumb-page').textContent = VIEWS[v].t;
+  document.title = 'Ateneu · ' + VIEWS[v].t;
+  VIEWS[v].r();
+  window.scrollTo({top:0});
+  closeSide();
+}
+function saudacao(){ const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
+const tipoBadge = t => `<span class="badge ${t==='Pública'?'b-pub':t==='Privada'?'b-priv':'b-mun'}">${esc(t)}</span>`;
+const statusBadge = (id, st, prefix) => `<button class="badge st ${st==='Ativo'?'b-ativo':'b-inativo'}" data-st="${prefix}:${id}" title="Clique para alternar o status">${st}</button>`;
+
+/* ================================================================
+   DASHBOARD
+================================================================ */
+function renderDashboard(){
+  const totA = alunos.length, totP = professores.length, totE = escolas.length;
+  const ativos = alunos.filter(a=>a.status==='Ativo').length, inativos = totA - ativos;
+  const capTot = escolas.reduce((s,e)=> s + (+e.capacidade||0), 0);
+  const turmas = new Set(alunos.map(a=>a.escolaId+'|'+a.turma)).size;
+  const pct = capTot ? Math.round(totA / capTot * 100) : 0;
+
+  const meses = []; for (let i=5;i>=0;i--){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); meses.push(d); }
+  const counts = meses.map(m => alunos.filter(a=>{ const c = new Date(a.criadoEm); return c.getFullYear()===m.getFullYear() && c.getMonth()===m.getMonth(); }).length);
+  const maxC = Math.max(...counts, 1);
+  const spark = meses.map((m,i)=>`<div class="spark-col" title="${counts[i]} matrícula(s) em ${MONTHS[m.getMonth()]}/${m.getFullYear()}"><div class="sp"><i data-h="${6 + counts[i]/maxC*42}"></i></div><small>${MONTHS[m.getMonth()]}</small></div>`).join('');
+
+  const maxCap = Math.max(...escolas.map(e=>+e.capacidade||0), 1);
+  const porEscola = escolas.map(e=>{
+    const n = alunos.filter(a=>a.escolaId===e.id).length;
+    return `<div class="crow"><span class="cname" title="${esc(e.nome)}">${esc(e.nome)}</span>
+      <div class="ctrack"><div class="cbar" data-w="${(n/maxCap*100).toFixed(1)}%" style="background:${e.cor||'#1e6b4a'}"></div></div>
+      <span class="cval">${n} / ${e.capacidade}</span></div>`;
+  }).join('') || '<p class="dim" style="padding:8px 0">Nenhuma escola cadastrada ainda.</p>';
+
+  const TC = {'Manhã':'#1e6b4a','Tarde':'#2f6f8f','Integral':'#b97f0e','Noite':'#5b4b8a'};
+  const tKeys = ['Manhã','Tarde','Integral','Noite'];
+  const tCount = Object.fromEntries(tKeys.map(t=>[t, alunos.filter(a=>a.turno===t).length]));
+  const stack = tKeys.filter(t=>tCount[t]).map(t=>`<i data-w="${totA ? (tCount[t]/totA*100) : 0}%" style="background:${TC[t]}" title="${t}: ${tCount[t]}"></i>`).join('');
+  const legend = tKeys.map(t=>`<span><i style="background:${TC[t]}"></i>${t} · ${tCount[t]}</span>`).join('');
+
+  const rec = [
+    ...alunos.map(a=>({tipo:'Aluno', nome:a.nome, quando:a.criadoEm, ic:I.cap, cor:'#1e6b4a'})),
+    ...professores.map(p=>({tipo:'Professor', nome:p.nome, quando:p.criadoEm, ic:I.board, cor:'#2f6f8f'})),
+    ...escolas.map(e=>({tipo:'Escola', nome:e.nome, quando:e.criadoEm, ic:I.school, cor:'#b97f0e'}))
+  ].sort((a,b)=> new Date(b.quando) - new Date(a.quando)).slice(0,6);
+  const feed = rec.map(r=>`<div class="feed-item"><span class="f-ico" style="background:${r.cor}">${r.ic}</span>
+    <div><b>${esc(r.nome)}</b><small>Cadastro realizado</small></div>
+    <div class="f-side"><span class="badge ${r.tipo==='Aluno'?'b-pub':r.tipo==='Professor'?'b-mun':'b-priv'}">${r.tipo}</span><span class="f-date">${fmtData(r.quando)}</span></div></div>`).join('');
+
+  const por = {}; professores.forEach(p=> por[p.disciplina] = (por[p.disciplina]||0)+1);
+  const dchips = Object.entries(por).sort((a,b)=>b[1]-a[1]).map(([d,n])=>`<span class="dchip">${esc(d)} <b>${n}</b></span>`).join('') || '<span class="dim">Sem disciplinas cadastradas.</span>';
+
+  content.innerHTML = `
+  <div class="page-head reveal">
+    <div>
+      <p class="eyebrow">${cap(new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()))}</p>
+      <h1 class="page-title">${saudacao()}, Direção</h1>
+      <p class="page-sub">Resumo da rede: <b>${totA}</b> alunos matriculados, <b>${totP}</b> professores e <b>${totE}</b> escolas em atividade.</p>
+    </div>
+    <div class="quick">
+      <button class="btn btn-gold" data-act="novo-aluno">${I.plus} Novo aluno</button>
+      <button class="btn btn-ghost" data-act="novo-prof">${I.plus} Professor</button>
+      <button class="btn btn-ghost" data-act="nova-esc">${I.plus} Escola</button>
+    </div>
+  </div>
+  <div class="dash-grid">
+    <section class="card pad s8 reveal" style="animation-delay:.05s">
+      <div class="pan-top">
+        <div>
+          <p class="kicker">Matrículas na rede</p>
+          <p class="big-num" data-count="${totA}">0</p>
+          <p style="display:flex;gap:8px;margin-top:10px"><span class="pill ok">${ativos} ativas</span><span class="pill mut">${inativos} inativas</span></p>
+        </div>
+        <div class="pan-side">
+          <div class="mini"><span data-count="${totP}">0</span><small>Professores</small></div>
+          <div class="mini"><span data-count="${turmas}">0</span><small>Turmas</small></div>
+          <div class="mini"><span data-count="${totE}">0</span><small>Escolas</small></div>
+        </div>
+      </div>
+      <div class="spark">${spark}</div>
+      <p class="spark-cap">Novas matrículas · últimos 6 meses</p>
+    </section>
+
+    <section class="card pad s4 reveal" style="animation-delay:.1s">
+      <p class="kicker">Ocupação da rede</p>
+      <div class="occ-row"><p class="big-num" data-count="${pct}">0</p><span class="suffix">%</span></div>
+      <div class="bar" style="margin-top:14px;height:10px"><i data-w="${pct}%" style="background:linear-gradient(90deg,var(--gold),var(--gold-2))"></i></div>
+      <p style="font-size:12.5px;color:var(--mut);margin-top:12px;line-height:1.6">${totA} de <b>${capTot}</b> vagas preenchidas.</p>
+      ${pct>=90?'<p style="margin-top:8px"><span class="pill warn">Atenção à capacidade máxima</span></p>':''}
+    </section>
+
+    <section class="card pad s7 reveal" style="animation-delay:.14s">
+      <p class="kicker">Alunos por escola</p>
+      <div style="margin-top:12px">${porEscola}</div>
+    </section>
+
+    <section class="card pad s5 reveal" style="animation-delay:.18s">
+      <p class="kicker">Distribuição por turno</p>
+      <div class="stack">${stack || '<i style="width:100%;background:#dfe6dc"></i>'}</div>
+      <div class="legend">${legend}</div>
+    </section>
+
+    <section class="card pad s7 reveal" style="animation-delay:.22s">
+      <p class="kicker">Últimas movimentações</p>
+      <div style="margin-top:8px">${feed || '<p class="dim">Nenhum registro ainda.</p>'}</div>
+    </section>
+
+    <section class="card pad s5 reveal" style="animation-delay:.26s">
+      <p class="kicker">Corpo docente por disciplina</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">${dchips}</div>
+      <p style="font-size:12px;color:var(--faint);margin-top:14px">${totP} professores em ${Object.keys(por).length} disciplina(s).</p>
+    </section>
+  </div>`;
+  animateDash();
+}
+function animateDash(){
+  qsa('[data-count]').forEach(el=>{
+    const t = +el.dataset.count, st = performance.now(), dur = 850;
+    (function tick(n){ const p = Math.min(1,(n-st)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(t*e).toLocaleString('pt-BR'); if(p<1) requestAnimationFrame(tick); })(st);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    qsa('[data-w]').forEach(el=> el.style.width = el.dataset.w);
+    qsa('[data-h]').forEach(el=> el.style.height = el.dataset.h + 'px');
+  }));
+}
+
+/* ================================================================
+   ESCOLAS
+================================================================ */
+function renderEscolas(){
+  content.innerHTML = `
+  <div class="page-head reveal">
+    <div><p class="eyebrow">Rede Ateneu · Unidades</p><h1 class="page-title">Escolas</h1>
+      <p class="page-sub">Unidades de ensino vinculadas à rede, com capacidade, ocupação e corpo discente.</p></div>
+    <button class="btn btn-gold" data-act="nova-esc">${I.plus} Nova escola</button>
+  </div>
+  <div class="toolbar reveal" style="animation-delay:.05s">
+    <div class="search">${I.search}<input id="inp-q-esc" placeholder="Buscar por nome, cidade ou tipo…" value="${esc(state.q.esc)}"></div>
+    <span class="spacer"></span><span class="res-count" id="res-count"></span>
+  </div>
+  <div id="listbox" class="reveal" style="animation-delay:.09s"></div>`;
+  $('#inp-q-esc').addEventListener('input', e=>{ state.q.esc = e.target.value; paintEscs(); });
+  paintEscs();
+}
+function paintEscs(){
+  const box = $('#listbox'); if(!box) return;
+  const q = state.q.esc.toLowerCase();
+  const list = escolas.filter(e=> !q || (e.nome+' '+e.cidade+' '+e.tipo).toLowerCase().includes(q));
+  $('#res-count').textContent = `${list.length} de ${escolas.length} unidade(s)`;
+  if (!list.length) { box.innerHTML = emptyBox(escolas.length ? {icon:I.search,t:'Nada encontrado',m:'Ajuste o termo de busca para ver as unidades.'} : {icon:I.school,t:'Nenhuma escola cadastrada',m:'Comece adicionando a primeira unidade de ensino da rede.',act:'nova-esc',lbl:'Nova escola'}); return; }
+  box.innerHTML = `<div class="esc-grid">${list.map((e,i)=>{
+    const na = alunos.filter(a=>a.escolaId===e.id).length;
+    const np = professores.filter(p=>p.escolaId===e.id).length;
+    const pc = e.capacidade ? Math.round(na/e.capacidade*100) : 0;
+    const barCol = pc>=95 ? 'var(--red)' : pc>=75 ? 'var(--gold)' : (e.cor||'var(--pine-600)');
+    return `<article class="card esc-card" style="--cor:${esc(e.cor||'#1e6b4a')};animation-delay:${Math.min(i*.06,.35)}s">
+      <div class="band"></div>
+      <div class="esc-head">
+        <span class="esc-av">${ini(e.nome)}</span>
+        <div><h3>${esc(e.nome)}</h3>${tipoBadge(e.tipo)}</div>
+      </div>
+      <div class="esc-meta">
+        <span>${I.pin}${esc(e.endereco||'Endereço não informado')} · ${esc(e.cidade||'')}</span>
+        <span>${I.mail}${esc(e.email||'—')}</span>
+        <span>${I.phone}${esc(e.telefone||'—')}</span>
+      </div>
+      <div class="esc-stats">
+        <div><b>${na}</b><small>Alunos</small></div>
+        <div><b>${np}</b><small>Professores</small></div>
+        <div><b>${e.capacidade||0}</b><small>Vagas</small></div>
+      </div>
+      <div class="esc-occ"><div class="lbl"><span>Ocupação</span><span>${pc}%</span></div>
+        <div class="bar"><i data-w="${pc}%" style="background:${barCol}"></i></div></div>
+      <div class="esc-foot">
+        <button class="link" data-goto="alunos:${e.id}">Ver alunos →</button>
+        <div><button class="btn-icon" data-edit="esc:${e.id}" title="Editar">${I.pen}</button>
+        <button class="btn-icon danger" data-del="esc:${e.id}" title="Excluir">${I.trash}</button></div>
+      </div>
+    </article>`; }).join('')}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=> qsa('#listbox [data-w]').forEach(el=> el.style.width = el.dataset.w)));
+}
+
+/* ================================================================
+   PROFESSORES
+================================================================ */
+function renderProfessores(){
+  content.innerHTML = `
+  <div class="page-head reveal">
+    <div><p class="eyebrow">Rede Ateneu · Corpo docente</p><h1 class="page-title">Professores</h1>
+      <p class="page-sub">Cadastro de docentes, disciplinas, carga horária e vínculo com as escolas.</p></div>
+    <button class="btn btn-gold" data-act="novo-prof">${I.plus} Novo professor</button>
+  </div>
+  <div class="toolbar reveal" style="animation-delay:.05s">
+    <div class="search">${I.search}<input id="inp-q-prof" placeholder="Buscar por nome, e-mail ou disciplina…" value="${esc(state.q.prof)}"></div>
+    <select id="sel-esc-prof"><option value="todas">Todas as escolas</option>${escolas.map(e=>`<option value="${e.id}" ${state.fe.prof===e.id?'selected':''}>${esc(e.nome)}</option>`).join('')}</select>
+    <span class="spacer"></span><span class="res-count" id="res-count"></span>
+  </div>
+  <div id="listbox" class="reveal" style="animation-delay:.09s"></div>`;
+  $('#inp-q-prof').addEventListener('input', e=>{ state.q.prof = e.target.value; paintProfs(); });
+  $('#sel-esc-prof').addEventListener('change', e=>{ state.fe.prof = e.target.value; paintProfs(); });
+  paintProfs();
+}
+function paintProfs(){
+  const box = $('#listbox'); if(!box) return;
+  const q = state.q.prof.toLowerCase();
+  let list = professores.filter(p=>{
+    const okE = state.fe.prof==='todas' || p.escolaId===state.fe.prof;
+    return okE && (!q || (p.nome+' '+p.email+' '+p.disciplina).toLowerCase().includes(q));
+  });
+  const s = state.sort.prof;
+  const val = p => s.key==='escola' ? nomeEscola(p.escolaId) : (p[s.key]||'');
+  list.sort((a,b)=> String(val(a)).localeCompare(String(val(b)),'pt-BR') * s.dir);
+  $('#res-count').textContent = `${list.length} de ${professores.length} docente(s)`;
+  if (!list.length) { box.innerHTML = emptyBox(professores.length ? {icon:I.search,t:'Nada encontrado',m:'Ajuste a busca ou os filtros para ver resultados.'} : {icon:I.board,t:'Nenhum professor cadastrado',m:'Adicione o primeiro docente ao corpo da rede.',act:'novo-prof',lbl:'Novo professor'}); return; }
+  const th = (k,l) => `<th class="sortable ${s.key===k?(s.dir>0?'asc':'desc'):''}" data-sort="prof:${k}">${l}</th>`;
+  box.innerHTML = `<div class="card table-wrap"><table class="rtable">
+    <thead><tr>${th('nome','Professor')}<th>Disciplina</th>${th('escola','Escola')}<th>Telefone</th>${th('status','Status')}<th style="text-align:right">Ações</th></tr></thead>
+    <tbody>${list.map((p,i)=>`<tr style="animation-delay:${Math.min(i*.03,.3)}s">
+      <td data-label="Professor"><div class="p-cell"><span class="av" style="background:${avColor(p.nome)}">${ini(p.nome)}</span><span><b>${esc(p.nome)}</b><small>${esc(p.email)}</small></span></div></td>
+      <td data-label="Disciplina"><span class="dchip">${esc(p.disciplina)}</span>${p.carga?` <small class="dim">· ${esc(p.carga)}h/sem</small>`:''}</td>
+      <td data-label="Escola">${p.escolaId?esc(nomeEscola(p.escolaId)):'<span class="dim">Sem vínculo</span>'}</td>
+      <td data-label="Telefone">${esc(p.telefone)||'<span class="dim">—</span>'}</td>
+      <td data-label="Status">${statusBadge(p.id,p.status,'prof')}</td>
+      <td data-label="Ações" class="td-actions"><button class="btn-icon" data-edit="prof:${p.id}" title="Editar">${I.pen}</button><button class="btn-icon danger" data-del="prof:${p.id}" title="Excluir">${I.trash}</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ================================================================
+   ALUNOS
+================================================================ */
+const TC = {'Manhã':'#1e6b4a','Tarde':'#2f6f8f','Integral':'#b97f0e','Noite':'#5b4b8a'};
+function renderAlunos(){
+  const pool = alunos.filter(a=> state.fe.alu==='todas' || a.escolaId===state.fe.alu);
+  const turmas = [...new Set(pool.map(a=>a.turma).filter(Boolean))].sort();
+  if (state.turma!=='todas' && !turmas.includes(state.turma)) state.turma='todas';
+  content.innerHTML = `
+  <div class="page-head reveal">
+    <div><p class="eyebrow">Rede Ateneu · Corpo discente</p><h1 class="page-title">Alunos</h1>
+      <p class="page-sub">Matrículas, turmas, turnos e responsáveis de toda a rede de ensino.</p></div>
+    <button class="btn btn-gold" data-act="novo-aluno">${I.plus} Novo aluno</button>
+  </div>
+  <div class="toolbar reveal" style="animation-delay:.05s">
+    <div class="search">${I.search}<input id="inp-q-alu" placeholder="Buscar por nome, matrícula ou responsável…" value="${esc(state.q.alu)}"></div>
+    <select id="sel-esc-alu"><option value="todas">Todas as escolas</option>${escolas.map(e=>`<option value="${e.id}" ${state.fe.alu===e.id?'selected':''}>${esc(e.nome)}</option>`).join('')}</select>
+    <select id="sel-turno"><option value="todos">Todos os turnos</option>${Object.keys(TC).map(t=>`<option ${state.turno===t?'selected':''}>${t}</option>`).join('')}</select>
+    <select id="sel-turma"><option value="todas">Todas as turmas</option>${turmas.map(t=>`<option ${state.turma===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    <span class="spacer"></span><span class="res-count" id="res-count"></span>
+  </div>
+  <div id="listbox" class="reveal" style="animation-delay:.09s"></div>`;
+  $('#inp-q-alu').addEventListener('input', e=>{ state.q.alu = e.target.value; paintAlus(); });
+  $('#sel-esc-alu').addEventListener('change', e=>{ state.fe.alu = e.target.value; renderAlunos(); });
+  $('#sel-turno').addEventListener('change', e=>{ state.turno = e.target.value; paintAlus(); });
+  $('#sel-turma').addEventListener('change', e=>{ state.turma = e.target.value; paintAlus(); });
+  paintAlus();
+}
+function paintAlus(){
+  const box = $('#listbox'); if(!box) return;
+  const q = state.q.alu.toLowerCase();
+  let list = alunos.filter(a=>{
+    const okE = state.fe.alu==='todas' || a.escolaId===state.fe.alu;
+    const okT = state.turno==='todos' || a.turno===state.turno;
+    const okTr = state.turma==='todas' || a.turma===state.turma;
+    return okE && okT && okTr && (!q || (a.nome+' '+a.matricula+' '+a.responsavel+' '+a.turma).toLowerCase().includes(q));
+  });
+  const s = state.sort.alu;
+  const val = a => s.key==='escola' ? nomeEscola(a.escolaId) : (a[s.key]||'');
+  list.sort((a,b)=> String(val(a)).localeCompare(String(val(b)),'pt-BR') * s.dir);
+  $('#res-count').textContent = `${list.length} de ${alunos.length} aluno(s)`;
+  if (!list.length) { box.innerHTML = emptyBox(alunos.length ? {icon:I.search,t:'Nada encontrado',m:'Ajuste a busca ou os filtros para ver resultados.'} : {icon:I.cap,t:'Nenhum aluno matriculado',m:'Registre a primeira matrícula da rede.',act:'novo-aluno',lbl:'Novo aluno'}); return; }
+  const th = (k,l) => `<th class="sortable ${s.key===k?(s.dir>0?'asc':'desc'):''}" data-sort="alu:${k}">${l}</th>`;
+  box.innerHTML = `<div class="card table-wrap"><table class="rtable">
+    <thead><tr>${th('nome','Aluno')}<th>Turma / Turno</th>${th('escola','Escola')}${th('responsavel','Responsável')}${th('status','Status')}<th style="text-align:right">Ações</th></tr></thead>
+    <tbody>${list.map((a,i)=>{ const id = idade(a.nascimento);
+      return `<tr style="animation-delay:${Math.min(i*.03,.3)}s">
+      <td data-label="Aluno"><div class="p-cell"><span class="av" style="background:${avColor(a.nome)}">${ini(a.nome)}</span><span><b>${esc(a.nome)}</b><small>Matrícula ${esc(a.matricula)}</small></span></div></td>
+      <td data-label="Turma"><b>${esc(a.turma)}</b>${id!=null?` <small class="dim">· ${id} anos</small>`:''}<br><span class="tchip"><i style="background:${TC[a.turno]||'#888'}"></i>${esc(a.turno)}</span></td>
+      <td data-label="Escola">${a.escolaId?esc(nomeEscola(a.escolaId)):'<span class="dim">Sem vínculo</span>'}</td>
+      <td data-label="Responsável"><b style="font-weight:600">${esc(a.responsavel)||'<span class="dim">—</span>'}</b>${a.telefone?`<br><small class="dim">${esc(a.telefone)}</small>`:''}</td>
+      <td data-label="Status">${statusBadge(a.id,a.status,'alu')}</td>
+      <td data-label="Ações" class="td-actions"><button class="btn-icon" data-edit="alu:${a.id}" title="Editar">${I.pen}</button><button class="btn-icon danger" data-del="alu:${a.id}" title="Excluir">${I.trash}</button></td>
+    </tr>`; }).join('')}</tbody></table></div>`;
+}
+
+/* ================================================================
+   COMPONENTES AUXILIARES
+================================================================ */
+function emptyBox(o){
+  return `<div class="empty reveal"><div class="e-ico">${o.icon}</div><h3>${o.t}</h3><p>${o.m}</p>
+    ${o.act?`<button class="btn btn-primary" data-act="${o.act}" style="margin-top:16px">${I.plus} ${o.lbl}</button>`:''}</div>`;
+}
+function countUps(){} // (contadores já tratados no dashboard)
+
+/* ---------- MODAL ---------- */
+const modalRoot = $('#modalRoot'); let modalEl = null;
+function showModal({title, sub, body, footer, wide}){
+  closeModal(true);
+  modalEl = document.createElement('div'); modalEl.className = 'modal-ov';
+  modalEl.innerHTML = `<div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true">
+    <div class="modal-h"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div>
+    <button class="btn-icon" data-close aria-label="Fechar">${I.x}</button></div>
+    <div class="modal-b">${body}</div>${footer?`<div class="modal-f">${footer}</div>`:''}</div>`;
+  modalRoot.appendChild(modalEl);
+  requestAnimationFrame(()=> modalEl.classList.add('open'));
+  modalEl.addEventListener('mousedown', e=>{ if(e.target===modalEl) closeModal(); });
+  modalEl.querySelector('[data-close]').onclick = ()=> closeModal();
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(instant){
+  if(!modalEl) return; const m = modalEl; modalEl = null;
+  m.classList.remove('open'); document.body.style.overflow = '';
+  setTimeout(()=> m.remove(), instant ? 0 : 230);
+}
+modalRoot.addEventListener('click', e=>{ if(e.target.closest('[data-close2]')) closeModal(); });
+function confirmDlg({title, msg, label='Excluir', onOk}){
+  showModal({ title, body:`<div class="confirm"><div class="c-ico">${I.alert}</div><p>${msg}</p></div>`,
+    footer:`<button class="btn btn-ghost" data-close2>Cancelar</button><button class="btn btn-danger" id="cf-ok">${I.trash} ${label}</button>` });
+  $('#cf-ok').onclick = ()=>{ onOk(); closeModal(); };
+}
+
+/* ---------- FORMULÁRIOS ---------- */
+const field = (label, inner, req=false, cls='') => `<label class="field ${cls}"><span>${label}${req?' <em>*</em>':''}</span>${inner}<small class="err">Preencha este campo corretamente.</small></label>`;
+const optEscolas = sel => `<option value="">Selecione a escola…</option>` + escolas.map(e=>`<option value="${e.id}" ${sel===e.id?'selected':''}>${esc(e.nome)}</option>`).join('');
+const DISC = ['Matemática','Língua Portuguesa','Ciências','História','Geografia','Inglês','Educação Física','Artes','Física','Química','Biologia','Filosofia','Sociologia'];
+
+function validar(form){
+  let ok = true;
+  form.querySelectorAll('[required]').forEach(inp=>{
+    const v = inp.value.trim();
+    const bad = !v || (inp.type==='email' && !/^\S+@\S+\.\S+$/.test(v));
+    inp.closest('.field').classList.toggle('invalid', bad);
+    if(bad) ok = false;
+  });
+  return ok;
+}
+function bindFormCommon(form){
+  form.addEventListener('input', e=>{ const f = e.target.closest('.field'); if(f) f.classList.remove('invalid'); });
+  form.addEventListener('submit', e=>{ e.preventDefault(); if(!validar(form)){ toast('Verifique os campos destacados.','err'); return; } form.dispatchEvent(new CustomEvent('ok')); });
+}
+
+function formEscola(inst){
+  const e = inst || {tipo:'Pública', cor:'#1e6b4a'};
+  showModal({ title: inst?'Editar escola':'Nova escola', sub: inst?'Atualize os dados da unidade.':'Cadastre uma nova unidade de ensino.',
+    body:`<form id="frm" novalidate><div class="form-grid">
+      ${field('Nome da escola', `<input name="nome" required value="${esc(e.nome||'')}" placeholder="Ex.: EE Santos Dumont">`, true, 'span2')}
+      ${field('Tipo', `<select name="tipo">${['Pública','Privada','Municipal'].map(t=>`<option ${e.tipo===t?'selected':''}>${t}</option>`).join('')}</select>`)}
+      ${field('Capacidade (vagas)', `<input name="capacidade" type="number" min="1" required value="${esc(e.capacidade??'')}" placeholder="Ex.: 600">`, true)}
+      ${field('Telefone', `<input name="telefone" value="${esc(e.telefone||'')}" placeholder="(00) 0000-0000">`)}
+      ${field('E-mail', `<input name="email" type="email" value="${esc(e.email||'')}" placeholder="secretaria@escola.edu.br">`)}
+      ${field('Endereço', `<input name="endereco" value="${esc(e.endereco||'')}" placeholder="Rua, número – bairro">`, false, 'span2')}
+      ${field('Cidade/UF', `<input name="cidade" value="${esc(e.cidade||'')}" placeholder="Cidade/UF">`)}
+      ${field('Cor institucional', `<input name="cor" type="color" value="${esc(e.cor||'#1e6b4a')}">`)}
+      <div class="form-actions"><button type="button" class="btn btn-ghost" data-close2>Cancelar</button><button class="btn btn-primary" type="submit">${I.check} Salvar escola</button></div>
+    </div></form>` });
+  const form = $('#frm');
+  bindFormCommon(form);
+  form.addEventListener('ok', ()=>{
+    const f = new FormData(form), get = n => String(f.get(n)||'').trim();
+    const obj = { nome:get('nome'), tipo:get('tipo'), capacidade:+get('capacidade')||0, endereco:get('endereco'), cidade:get('cidade'), telefone:get('telefone'), email:get('email'), cor:get('cor') };
+    if (inst) { Object.assign(inst, obj); toast('Escola atualizada com sucesso.','ok'); }
+    else { escolas.unshift({id:uid(), ...obj, criadoEm:new Date().toISOString()}); toast('Escola cadastrada com sucesso.','ok'); }
+    persist(); closeModal(); setView(state.view);
+  });
+}
+
+function formProfessor(inst){
+  const p = inst || {status:'Ativo'};
+  showModal({ title: inst?'Editar professor':'Novo professor', sub: inst?'Atualize os dados do docente.':'Cadastre um novo docente na rede.',
+    body:`<form id="frm" novalidate><div class="form-grid">
+      ${field('Nome completo', `<input name="nome" required value="${esc(p.nome||'')}" placeholder="Nome do professor">`, true, 'span2')}
+      ${field('E-mail', `<input name="email" type="email" required value="${esc(p.email||'')}" placeholder="docente@escola.edu.br">`, true)}
+      ${field('Telefone', `<input name="telefone" value="${esc(p.telefone||'')}" placeholder="(00) 00000-0000">`)}
+      ${field('Disciplina', `<input name="disciplina" required list="dl-disc" value="${esc(p.disciplina||'')}" placeholder="Ex.: Matemática">
+        <datalist id="dl-disc">${DISC.map(d=>`<option value="${d}">`).join('')}${professores.map(x=>`<option value="${esc(x.disciplina)}">`).join('')}</datalist>`, true)}
+      ${field('Escola', `<select name="escolaId" required>${optEscolas(p.escolaId)}</select>`, true)}
+      ${field('Carga horária (h/sem)', `<input name="carga" type="number" min="1" max="60" value="${esc(p.carga||'')}" placeholder="Ex.: 30">`)}
+      ${field('Status', `<select name="status">${['Ativo','Inativo'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select>`)}
+      <div class="form-actions"><button type="button" class="btn btn-ghost" data-close2>Cancelar</button><button class="btn btn-primary" type="submit">${I.check} Salvar professor</button></div>
+    </div></form>` });
+  const form = $('#frm');
+  bindFormCommon(form);
+  form.addEventListener('ok', ()=>{
+    const f = new FormData(form), get = n => String(f.get(n)||'').trim();
+    const obj = { nome:get('nome'), email:get('email'), telefone:get('telefone'), disciplina:get('disciplina'), escolaId:get('escolaId'), carga:get('carga'), status:get('status') };
+    if (inst) { Object.assign(inst, obj); toast('Professor atualizado com sucesso.','ok'); }
+    else { professores.unshift({id:uid(), ...obj, criadoEm:new Date().toISOString()}); toast('Professor cadastrado com sucesso.','ok'); }
+    persist(); closeModal(); setView(state.view);
+  });
+}
+
+function formAluno(inst){
+  const a = inst || {status:'Ativo', matricula:proxMatricula()};
+  const turmas = [...new Set(alunos.map(x=>x.turma).filter(Boolean))].sort();
+  showModal({ wide:true, title: inst?'Editar aluno':'Matricular aluno', sub: inst?'Atualize os dados do estudante.':'Registre uma nova matrícula na rede.',
+    body:`<form id="frm" novalidate><div class="form-grid">
+      ${field('Nome completo', `<input name="nome" required value="${esc(a.nome||'')}" placeholder="Nome do aluno">`, true, 'span2')}
+      ${field('Matrícula', `<input name="matricula" value="${esc(a.matricula||'')}" placeholder="Gerada automaticamente">`)}
+      ${field('Data de nascimento', `<input name="nascimento" type="date" required value="${esc(a.nascimento||'')}" max="${new Date().toISOString().slice(0,10)}">`, true)}
+      ${field('Turma', `<input name="turma" required list="dl-turma" value="${esc(a.turma||'')}" placeholder="Ex.: 6º Ano A">
+        <datalist id="dl-turma">${turmas.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`, true)}
+      ${field('Turno', `<select name="turno" required><option value="">Selecione…</option>${Object.keys(TC).map(t=>`<option ${a.turno===t?'selected':''}>${t}</option>`).join('')}</select>`, true)}
+      ${field('Escola', `<select name="escolaId" required>${optEscolas(a.escolaId)}</select>`, true)}
+      ${field('Responsável', `<input name="responsavel" value="${esc(a.responsavel||'')}" placeholder="Pai, mãe ou tutor">`)}
+      ${field('Telefone do responsável', `<input name="telefone" value="${esc(a.telefone||'')}" placeholder="(00) 00000-0000">`)}
+      ${field('Status', `<select name="status">${['Ativo','Inativo'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select>`)}
+      <div class="form-actions"><button type="button" class="btn btn-ghost" data-close2>Cancelar</button><button class="btn btn-primary" type="submit">${I.check} ${inst?'Salvar alterações':'Confirmar matrícula'}</button></div>
+    </div></form>` });
+  const form = $('#frm');
+  bindFormCommon(form);
+  form.addEventListener('ok', ()=>{
+    const f = new FormData(form), get = n => String(f.get(n)||'').trim();
+    let mat = get('matricula') || proxMatricula(), base = mat, n = 2;
+    while (alunos.some(x => x.matricula === mat && x.id !== (inst && inst.id))) mat = `${base}-${n++}`;
+    const obj = { nome:get('nome'), matricula:mat, nascimento:get('nascimento'), turma:get('turma'), turno:get('turno'), escolaId:get('escolaId'), responsavel:get('responsavel'), telefone:get('telefone'), status:get('status') };
+    if (inst) { Object.assign(inst, obj); toast('Dados do aluno atualizados.','ok'); }
+    else { alunos.unshift({id:uid(), ...obj, criadoEm:new Date().toISOString()}); toast(`Aluno matriculado · matrícula ${mat}.`,'ok'); }
+    persist(); closeModal(); setView(state.view);
+  });
+}
+
+/* ---------- EXCLUSÕES ---------- */
+function excluir(prefix, id){
+  if (prefix==='esc'){
+    const inst = escolas.find(e=>e.id===id);
+    const np = professores.filter(p=>p.escolaId===id).length, na = alunos.filter(a=>a.escolaId===id).length;
+    confirmDlg({ title:'Excluir escola', label:'Excluir escola',
+      msg:`Excluir <b>${esc(inst.nome)}</b>?${np||na?`<br><br>${np} professor(es) e ${na} aluno(s) vinculados ficarão <b>sem escola</b>.`:''} Essa ação não pode ser desfeita.`,
+      onOk(){ escolas = escolas.filter(e=>e.id!==id);
+        professores.forEach(p=>{ if(p.escolaId===id) p.escolaId=''; });
+        alunos.forEach(a=>{ if(a.escolaId===id) a.escolaId=''; });
+        if(state.fe.prof===id) state.fe.prof='todas'; if(state.fe.alu===id) state.fe.alu='todas';
+        persist(); setView(state.view); toast('Escola excluída.','info'); } });
+  } else if (prefix==='prof'){
+    const inst = professores.find(p=>p.id===id);
+    confirmDlg({ title:'Excluir professor', label:'Excluir',
+      msg:`Remover <b>${esc(inst.nome)}</b> do corpo docente? Essa ação não pode ser desfeita.`,
+      onOk(){ professores = professores.filter(p=>p.id!==id); persist(); setView(state.view); toast('Professor excluído.','info'); } });
+  } else {
+    const inst = alunos.find(a=>a.id===id);
+    confirmDlg({ title:'Excluir matrícula', label:'Excluir',
+      msg:`Excluir a matrícula <b>${esc(inst.matricula)}</b> de <b>${esc(inst.nome)}</b>? Essa ação não pode ser desfeita.`,
+      onOk(){ alunos = alunos.filter(a=>a.id!==id); persist(); setView(state.view); toast('Matrícula excluída.','info'); } });
+  }
+}
+
+/* ---------- TOAST ---------- */
+function toast(msg, type='ok'){
+  const t = document.createElement('div'); t.className = 'toast ' + type;
+  t.innerHTML = (type==='ok'?I.check:type==='err'?I.alert:I.info) + `<span>${msg}</span>`;
+  $('#toastRoot').appendChild(t);
+  requestAnimationFrame(()=> t.classList.add('show'));
+  setTimeout(()=>{ t.classList.add('hide'); setTimeout(()=> t.remove(), 350); }, 3600);
+}
+
+/* ================================================================
+   EVENTOS GLOBAIS
+================================================================ */
+qsa('.nav-item').forEach(n => n.addEventListener('click', ()=> setView(n.dataset.view)));
+$('#menu-btn').addEventListener('click', ()=>{ $('#sidebar').classList.add('open'); $('#overlay').classList.add('show'); });
+$('#overlay').addEventListener('click', closeSide);
+function closeSide(){ $('#sidebar').classList.remove('open'); $('#overlay').classList.remove('show'); }
+
+content.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act],[data-edit],[data-del],[data-st],[data-sort],[data-goto]');
+  if (!t) return;
+  if (t.dataset.act){
+    const a = t.dataset.act;
+    if (a==='novo-aluno') formAluno(); else if (a==='novo-prof') formProfessor(); else if (a==='nova-esc') formEscola();
+  }
+  else if (t.dataset.edit){ const [p,id] = t.dataset.edit.split(':');
+    if(p==='esc') formEscola(escolas.find(x=>x.id===id));
+    if(p==='prof') formProfessor(professores.find(x=>x.id===id));
+    if(p==='alu') formAluno(alunos.find(x=>x.id===id)); }
+  else if (t.dataset.del){ const [p,id] = t.dataset.del.split(':'); excluir(p,id); }
+  else if (t.dataset.st){ const [p,id] = t.dataset.st.split(':');
+    const arr = p==='prof'?professores:alunos; const it = arr.find(x=>x.id===id);
+    it.status = it.status==='Ativo'?'Inativo':'Ativo'; persist(); setView(state.view);
+    toast(`Status de ${it.nome.split(' ')[0]} alterado para ${it.status}.`,'info'); }
+  else if (t.dataset.sort){ const [g,k] = t.dataset.sort.split(':'); const s = state.sort[g];
+    if (s.key===k) s.dir*=-1; else { s.key=k; s.dir=1; }
+    (g==='prof'?paintProfs:paintAlus)(); }
+  else if (t.dataset.goto){ const [v,eid] = t.dataset.goto.split(':');
+    state.fe.alu = eid; state.turno='todos'; state.turma='todas'; setView(v); }
+});
+
+$('#btn-export').addEventListener('click', ()=>{
+  const data = { sistema:'Rede Ateneu · Gestão Escolar', exportadoEm:new Date().toISOString(), escolas, professores, alunos };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `backup-gestao-escolar-${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Backup exportado com sucesso.','ok');
+});
+$('#btn-reset').addEventListener('click', ()=>{
+  confirmDlg({ title:'Restaurar demonstração', label:'Restaurar',
+    msg:'Todos os registros atuais serão <b>substituídos</b> pelos dados de exemplo. Deseja continuar?',
+    onOk(){ seed(); persist(); setView('dashboard'); toast('Dados de exemplo restaurados.','info'); } });
+});
+
+document.addEventListener('keydown', e=>{
+  if (e.key==='Escape'){ closeModal(); closeSide(); }
+  if (e.key==='/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+    const s = content.querySelector('.search input'); if (s){ e.preventDefault(); s.focus(); }
+  }
+});
+
+/* ================================================================
+   INICIALIZAÇÃO
+================================================================ */
+const hojeFmt = new Intl.DateTimeFormat('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).format(new Date());
+$('#top-date').textContent = cap(hojeFmt);
+$('#top-year').textContent = new Date().getFullYear();
+updateSideMeta();
+setView('dashboard');
+</script>
+</body>
+</html>
